@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grimoire des Potions Magiques</title>
+<meta name="description" content="38+ recettes de potions scientifiques pour enfants — kit Science Potions et ingrédients accessibles">
+<meta property="og:title" content="Grimoire des Potions Magiques">
+<meta property="og:description" content="38+ recettes de potions scientifiques pour enfants — classées par danger et comestibilité">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1208;--gold:#b8860b;--gold-light:#d4a017;--gold-pale:#f0d98c;
+  --rust:#8b3a1a;--teal-dark:#0d5c4a;--teal:#1a7a62;--purple:#5c3a8a;
+  --shadow:rgba(26,18,8,.18);--shadow-deep:rgba(26,18,8,.38);
+  --d0:#2e7d32;--d1:#558b2f;--d2:#f9a825;--d3:#e65100;--d4:#b71c1c;
+  --c0:#1565c0;--c1:#2e7d32;--c2:#f9a825;--c3:#c62828;--c4:#6a1b9a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Crimson Pro',Georgia,serif;background:#0a0806;color:var(--ink);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 15% 25%,#14082e 0%,transparent 50%),radial-gradient(ellipse at 85% 75%,#061a10 0%,transparent 50%),#0a0806;z-index:0;}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.star-dot{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite alternate;opacity:var(--o,.4);}
+@keyframes twinkle{from{opacity:var(--o)}to{opacity:calc(var(--o)*.15)}}
+.page{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:3rem 1.5rem 7rem;}
+/* Header */
+.grimoire-header{text-align:center;margin-bottom:2.5rem;}
+.grimoire-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:600;color:var(--gold-pale);letter-spacing:.06em;text-shadow:0 2px 24px rgba(212,160,23,.45),0 0 60px rgba(212,160,23,.12);line-height:1.2;margin-bottom:.5rem;}
+.grimoire-subtitle{font-size:1.05rem;color:#c8b47a;font-style:italic;}
+.header-ornament{display:flex;align-items:center;gap:1rem;justify-content:center;margin:.9rem 0;}
+.ornament-line{height:1px;width:110px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.ornament-diamond{width:8px;height:8px;background:var(--gold-light);transform:rotate(45deg);box-shadow:0 0 8px var(--gold-light);}
+.version-pill{display:inline-block;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.1em;padding:3px 12px;border-radius:12px;border:1px solid rgba(184,134,11,.4);color:var(--gold);margin-top:.4rem;}
+/* GitHub banner */
+.github-banner{background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);border:1px solid rgba(48,54,61,.8);border-radius:12px;padding:1rem 1.4rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.github-icon{font-size:1.6rem;flex-shrink:0;}
+.github-text{flex:1;min-width:200px;}
+.github-text strong{display:block;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.07em;color:#e6edf3;margin-bottom:3px;}
+.github-text p{font-size:.82rem;color:#8b949e;line-height:1.4;}
+.github-text code{background:#21262d;color:#79c0ff;padding:2px 6px;border-radius:4px;font-size:.78rem;font-family:monospace;}
+.github-btn{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.06em;padding:7px 16px;border-radius:8px;background:#238636;border:1px solid #2ea043;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s;}
+.github-btn:hover{background:#2ea043;}
+/* Stats */
+.stats-bar{display:flex;gap:2rem;justify-content:center;margin-bottom:2.2rem;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-number{font-family:'Cinzel',serif;font-size:2rem;color:var(--gold-pale);line-height:1;text-shadow:0 0 20px rgba(212,160,23,.3);}
+.stat-label{font-size:.78rem;color:#8a7a55;font-style:italic;margin-top:2px;}
+/* Panels */
+.panel-box{background:linear-gradient(135deg,#1a1008 0%,#120c04 100%);border:1px solid rgba(184,134,11,.3);border-radius:12px;padding:1.2rem 1.6rem;margin-bottom:1.6rem;position:relative;overflow:hidden;}
+.panel-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold-light),transparent);}
+.panel-title{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+/* Danger legend */
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px 16px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:.83rem;color:#c8b47a;padding:3px 0;}
+.pip-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.legend-note{margin-top:.7rem;font-size:.79rem;color:#8a7a55;font-style:italic;border-top:1px solid rgba(184,134,11,.12);padding-top:.5rem;}
+/* Comestibility legend */
+.com-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 16px;}
+.com-item{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;color:#c8b47a;padding:4px 0;}
+.com-icon{font-size:1rem;flex-shrink:0;line-height:1.2;}
+.com-label strong{display:block;font-size:.82rem;color:#e8d9b8;}
+.com-label span{font-size:.76rem;color:#8a7a55;font-style:italic;}
+/* Ingredients panel */
+.ingr-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px;}
+.ingr-group h4{font-family:'Cinzel',serif;font-size:.63rem;letter-spacing:.09em;color:#8a7a55;margin-bottom:6px;text-transform:uppercase;}
+.ingr-list{list-style:none;}
+.ingr-list li{font-size:.83rem;color:#c8b47a;padding:2px 0 2px 14px;position:relative;line-height:1.4;}
+.ingr-list li::before{content:'◆';position:absolute;left:0;font-size:.38rem;color:var(--gold);top:6px;}
+.ingr-list li.new::after{content:' ✦';color:#1a7a62;font-size:.7rem;}
+/* Search */
+.search-wrap{max-width:400px;margin:0 auto 1.5rem;position:relative;}
+.search-input{width:100%;font-family:'Crimson Pro',serif;font-size:1rem;font-style:italic;padding:9px 16px 9px 38px;border-radius:24px;border:1px solid rgba(184,134,11,.35);background:rgba(255,255,255,.05);color:var(--gold-pale);outline:none;transition:border-color .2s,background .2s;}
+.search-input::placeholder{color:#8a7a55;}
+.search-input:focus{border-color:var(--gold);background:rgba(255,255,255,.08);}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8a7a55;pointer-events:none;}
+/* Filters */
+.filter-section{margin-bottom:1.6rem;}
+.filter-group-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;color:#8a7a55;text-transform:uppercase;margin-bottom:6px;padding-left:2px;}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.filter-btn{font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.06em;padding:5px 13px;border-radius:18px;border:1px solid rgba(184,134,11,.28);background:transparent;color:#8a7a55;cursor:pointer;transition:all .18s;}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold-pale);}
+.filter-btn.active{background:rgba(184,134,11,.14);border-color:var(--gold);color:var(--gold-pale);box-shadow:0 0 10px rgba(184,134,11,.16);}
+/* Grid */
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+/* Card */
+.recipe-card{background:linear-gradient(160deg,#f9f1db 0%,#f2e6c2 50%,#ece1bc 100%);border-radius:11px;border:1px solid rgba(184,134,11,.38);box-shadow:0 4px 22px var(--shadow),0 1px 0 rgba(255,255,255,.28) inset;overflow:hidden;transition:transform .2s,box-shadow .2s;animation:fadeUp .4s ease both;}
+.recipe-card:hover{transform:translateY(-3px);box-shadow:0 10px 34px var(--shadow-deep);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.recipe-card[data-danger="0"]{border-top:3px solid var(--d0);}
+.recipe-card[data-danger="1"]{border-top:3px solid var(--d1);}
+.recipe-card[data-danger="2"]{border-top:3px solid var(--d2);}
+.recipe-card[data-danger="3"]{border-top:3px solid var(--d3);}
+.recipe-card[data-danger="4"]{border-top:3px solid var(--d4);}
+.card-header{padding:1rem 1.2rem .7rem;}
+.card-top-row{display:flex;align-items:flex-start;gap:11px;margin-bottom:8px;}
+.potion-glyph{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid rgba(184,134,11,.3);background:rgba(255,255,255,.38);box-shadow:0 2px 8px rgba(0,0,0,.1) inset;}
+.card-title-area{flex:1;min-width:0;}
+.card-name{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--rust);letter-spacing:.02em;line-height:1.3;margin-bottom:2px;}
+.card-desc{font-size:.86rem;color:#5a4a28;font-style:italic;line-height:1.4;}
+.card-badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.badge{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.06em;padding:2px 8px;border-radius:9px;border:1px solid;font-weight:400;}
+/* science badges */
+.bs-reaction{background:rgba(139,58,26,.1);border-color:rgba(139,58,26,.4);color:var(--rust);}
+.bs-alginate{background:rgba(29,158,117,.1);border-color:rgba(29,158,117,.4);color:var(--teal-dark);}
+.bs-densite{background:rgba(61,32,96,.1);border-color:rgba(61,32,96,.4);color:var(--purple);}
+.bs-lumiere{background:rgba(184,134,11,.12);border-color:rgba(184,134,11,.4);color:var(--gold);}
+.bs-cristaux{background:rgba(13,92,74,.1);border-color:rgba(13,92,74,.4);color:var(--teal-dark);}
+.bs-indicateur{background:rgba(139,58,26,.1);border-color:rgba(139,58,26,.4);color:var(--rust);}
+.bs-polymere{background:rgba(92,58,138,.1);border-color:rgba(92,58,138,.4);color:var(--purple);}
+.bs-texture{background:rgba(92,58,138,.1);border-color:rgba(92,58,138,.4);color:var(--purple);}
+.bs-electrostatique{background:rgba(55,138,221,.1);border-color:rgba(55,138,221,.4);color:#0c447c;}
+.bs-osmose{background:rgba(29,158,117,.1);border-color:rgba(29,158,117,.4);color:var(--teal-dark);}
+.bs-tension{background:rgba(212,83,126,.1);border-color:rgba(212,83,126,.4);color:#72243e;}
+.bs-culinaire{background:rgba(255,152,0,.12);border-color:rgba(255,152,0,.4);color:#e65100;}
+/* diff */
+.bd-facile{background:rgba(63,122,17,.1);border-color:rgba(63,122,17,.4);color:#3a7010;}
+.bd-moyen{background:rgba(184,134,11,.1);border-color:rgba(184,134,11,.4);color:var(--gold);}
+.bd-pro{background:rgba(139,58,26,.1);border-color:rgba(139,58,26,.4);color:var(--rust);}
+.bd-star{background:rgba(29,158,117,.15);border-color:rgba(29,158,117,.5);color:var(--teal-dark);}
+.bd-new{background:rgba(55,138,221,.15);border-color:rgba(55,138,221,.5);color:#0c447c;}
+.bd-eat{background:rgba(255,152,0,.15);border-color:rgba(255,152,0,.5);color:#bf360c;}
+/* danger inline badge */
+.danger-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.05em;padding:2px 7px;border-radius:9px;border:1px solid;}
+.danger-badge .dpip{width:6px;height:6px;border-radius:50%;}
+.db-0{background:rgba(46,125,50,.12);border-color:rgba(46,125,50,.4);color:#1b5e20;}
+.db-1{background:rgba(85,139,47,.12);border-color:rgba(85,139,47,.4);color:#33691e;}
+.db-2{background:rgba(249,168,37,.12);border-color:rgba(249,168,37,.4);color:#e65100;}
+.db-3{background:rgba(230,81,0,.12);border-color:rgba(230,81,0,.4);color:#bf360c;}
+.db-4{background:rgba(183,28,28,.12);border-color:rgba(183,28,28,.4);color:#7f0000;}
+/* comestibility inline badge */
+.com-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.05em;padding:2px 7px;border-radius:9px;border:1px solid;}
+.cb-comestible{background:rgba(21,101,192,.12);border-color:rgba(21,101,192,.45);color:#0d47a1;}
+.cb-inoffensif{background:rgba(46,125,50,.12);border-color:rgba(46,125,50,.4);color:#1b5e20;}
+.cb-deconseille{background:rgba(249,168,37,.12);border-color:rgba(249,168,37,.4);color:#e65100;}
+.cb-toxique-contact{background:rgba(230,81,0,.12);border-color:rgba(230,81,0,.4);color:#bf360c;}
+.cb-toxique-inhalation{background:rgba(106,27,154,.12);border-color:rgba(106,27,154,.4);color:#4a148c;}
+.cb-nocif{background:rgba(183,28,28,.12);border-color:rgba(183,28,28,.4);color:#7f0000;}
+/* Toggle */
+.toggle-btn{width:100%;background:none;border:none;border-top:1px solid rgba(184,134,11,.18);padding:.62rem 1.2rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.09em;color:var(--gold);transition:background .15s;}
+.toggle-btn:hover{background:rgba(184,134,11,.06);}
+.toggle-arrow{width:13px;height:13px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translate(-2px,-2px);transition:transform .22s;flex-shrink:0;}
+.recipe-card.open .toggle-arrow{transform:rotate(-135deg) translate(-2px,-2px);}
+/* Details */
+.recipe-details{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.recipe-card.open .recipe-details{max-height:3000px;}
+.details-inner{padding:.9rem 1.2rem 1.2rem;border-top:1px solid rgba(184,134,11,.15);}
+.section-head{font-family:'Cinzel',serif;font-size:.63rem;letter-spacing:.11em;color:var(--gold);margin-bottom:.45rem;margin-top:.9rem;display:flex;align-items:center;gap:6px;}
+.section-head:first-child{margin-top:0;}
+.section-head::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(184,134,11,.3),transparent);}
+.ingredient-list{list-style:none;}
+.ingredient-list li{font-size:.84rem;color:#4a3820;padding:2px 0 2px 15px;position:relative;line-height:1.4;}
+.ingredient-list li::before{content:'◆';position:absolute;left:0;font-size:.4rem;color:var(--gold);top:6px;}
+.ingredient-list li.kit-item{font-weight:500;color:#3a2810;}
+.step-list{list-style:none;counter-reset:step;}
+.step-list li{font-size:.84rem;color:#4a3820;padding:3px 0 3px 26px;position:relative;line-height:1.5;}
+.step-list li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#fff;font-family:'Cinzel',serif;font-size:.58rem;display:flex;align-items:center;justify-content:center;}
+.science-scroll{background:rgba(139,58,26,.07);border-left:2px solid var(--rust);border-radius:0 6px 6px 0;padding:9px 11px;margin-top:11px;}
+.science-scroll p{font-size:.81rem;color:#4a3820;line-height:1.55;font-style:italic;}
+.science-scroll strong{color:var(--rust);font-style:normal;}
+.tip-scroll{background:rgba(13,92,74,.07);border-left:2px solid var(--teal);border-radius:0 6px 6px 0;padding:8px 11px;margin-top:7px;}
+.tip-scroll p{font-size:.8rem;color:#2a4a3a;line-height:1.5;}
+.tip-scroll strong{color:var(--teal-dark);}
+/* Info bars */
+.info-bars{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.info-bar{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.04);border-radius:6px;padding:6px 10px;flex-wrap:wrap;}
+.bar-label{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.08em;color:#8a7a55;flex-shrink:0;min-width:72px;}
+.danger-pips{display:flex;gap:4px;}
+.danger-pip-item{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.1);}
+.bar-text{font-size:.79rem;color:#5a4a28;font-style:italic;}
+.com-strip{display:flex;align-items:center;gap:6px;}
+.com-strip-icon{font-size:.95rem;}
+.com-strip-text{font-size:.79rem;color:#5a4a28;}
+/* No results / footer */
+.no-results{grid-column:1/-1;text-align:center;padding:4rem;color:#8a7a55;font-style:italic;font-size:1.1rem;}
+.grimoire-footer{text-align:center;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(184,134,11,.18);}
+.footer-ornament{color:var(--gold);font-size:1.4rem;margin-bottom:.5rem;}
+.footer-text{font-size:.82rem;color:#8a7a55;font-style:italic;}
+@media(max-width:600px){.page{padding:1.5rem .8rem 4rem}.stats-bar{gap:1rem}.github-banner{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="page">
+
+<header class="grimoire-header">
+  <div class="grimoire-title">Le Grand Grimoire<br>des Potions Magiques</div>
+  <div class="header-ornament"><div class="ornament-line"></div><div class="ornament-diamond"></div><div class="ornament-line"></div></div>
+  <div class="grimoire-subtitle">Recettes d'alchimiste pour jeunes sorciers — kit Science Potions &amp; ingrédients accessibles</div>
+  <div class="version-pill">✦ Édition III — 43 recettes ✦</div>
+</header>
+
+<!-- GitHub banner -->
+<div class="github-banner">
+  <div class="github-icon">🐙</div>
+  <div class="github-text">
+    <strong>Partager ce grimoire</strong>
+    <p>Hébergez ce fichier sur GitHub Pages pour y accéder depuis n'importe quel appareil :<br>
+    1. Créez un repo GitHub · 2. Uploadez <code>index.html</code> · 3. Activez <strong>Settings → Pages → Deploy from branch main</strong><br>
+    Votre lien sera : <code>https://votre-pseudo.github.io/nom-du-repo/</code></p>
+  </div>
+  <a class="github-btn" href="https://github.com/new" target="_blank">Créer un repo →</a>
+</div>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-number" id="stat-total">43</div><div class="stat-label">recettes</div></div>
+  <div class="stat"><div class="stat-number">5</div><div class="stat-label">niveaux de danger</div></div>
+  <div class="stat"><div class="stat-number">5</div><div class="stat-label">statuts alimentaires</div></div>
+  <div class="stat"><div class="stat-number">12</div><div class="stat-label">types de magie</div></div>
+</div>
+
+<!-- Legends side by side -->
+<div class="two-col">
+<div class="panel-box">
+  <div class="panel-title">⚠ Échelle de dangerosité</div>
+  <div class="legend-grid">
+    <div class="legend-item"><div class="pip-dot" style="background:var(--d0)"></div><span><strong style="color:var(--d0)">0 — Inoffensif</strong> · comestible, dès 4 ans</span></div>
+    <div class="legend-item"><div class="pip-dot" style="background:var(--d1)"></div><span><strong style="color:var(--d1)">1 — Très faible</strong> · non toxique, surveiller</span></div>
+    <div class="legend-item"><div class="pip-dot" style="background:var(--d2)"></div><span><strong style="color:var(--d2)">2 — Faible</strong> · adulte présent, protège yeux</span></div>
+    <div class="legend-item"><div class="pip-dot" style="background:var(--d3)"></div><span><strong style="color:var(--d3)">3 — Modéré</strong> · adulte actif, gants conseillés</span></div>
+    <div class="legend-item"><div class="pip-dot" style="background:var(--d4)"></div><span><strong style="color:var(--d4)">4 — Prudence</strong> · adulte seul / supervision stricte</span></div>
+  </div>
+  <div class="legend-note">Même niveau 0 : ne jamais ingérer les produits du kit. Toujours se laver les mains après.</div>
+</div>
+<div class="panel-box">
+  <div class="panel-title">🍽 Statut alimentaire</div>
+  <div class="com-grid">
+    <div class="com-item"><div class="com-icon">🍬</div><div class="com-label"><strong>Comestible</strong><span>Peut se manger / boire sans risque</span></div></div>
+    <div class="com-item"><div class="com-icon">✅</div><div class="com-label"><strong>Inoffensif</strong><span>Contact peau OK, ne pas avaler</span></div></div>
+    <div class="com-item"><div class="com-icon">🚫</div><div class="com-label"><strong>Déconseillé</strong><span>Mauvais goût / irritant digestif léger</span></div></div>
+    <div class="com-item"><div class="com-icon">☠️</div><div class="com-label"><strong>Nocif si ingéré</strong><span>Danger réel en cas d'ingestion</span></div></div>
+    <div class="com-item"><div class="com-icon">💨</div><div class="com-label"><strong>Toxique inhalation</strong><span>Vapeurs à éviter — bien ventiler</span></div></div>
+    <div class="com-item"><div class="com-icon">🧤</div><div class="com-label"><strong>Irritant contact</strong><span>Éviter contact peau / yeux</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- Ingredients -->
+<div class="panel-box">
+  <div class="panel-title">⚗ Arsenal du sorcier</div>
+  <div class="ingr-groups">
+    <div class="ingr-group">
+      <h4>Kit Science Potions</h4>
+      <ul class="ingr-list">
+        <li>Alginate de sodium</li><li>Chlorure de calcium</li><li>Acide citrique</li>
+        <li>Bicarbonate de sodium</li><li>Sulfure de zinc</li><li>Farine (kit)</li><li>Colorants alimentaires</li>
+      </ul>
+    </div>
+    <div class="ingr-group">
+      <h4>Cuisine ✦</h4>
+      <ul class="ingr-list">
+        <li class="new">Vinaigre blanc</li><li class="new">Lait entier</li><li class="new">Jus de citron</li>
+        <li class="new">Sel / sucre</li><li class="new">Maïzena</li><li class="new">Eau gazeuse</li>
+        <li class="new">Raisins / œufs</li><li class="new">Chou rouge</li><li class="new">Miel / sirop</li>
+        <li class="new">Gélatine alimentaire</li><li class="new">Colorant alimentaire gel</li>
+      </ul>
+    </div>
+    <div class="ingr-group">
+      <h4>Pharmacie ✦</h4>
+      <ul class="ingr-list">
+        <li class="new">Eau oxygénée 3%</li><li class="new">Glycérine végétale</li>
+        <li class="new">Alcool à 70° / 90°</li><li class="new">Levure de boulanger</li>
+        <li class="new">Polyacrylate de sodium</li>
+      </ul>
+    </div>
+    <div class="ingr-group">
+      <h4>Maison ✦</h4>
+      <ul class="ingr-list">
+        <li class="new">Produit vaisselle</li><li class="new">Mousse à raser</li>
+        <li class="new">Huile végétale</li><li>Huile de bébé</li><li>Base lavante</li>
+      </ul>
+    </div>
+  </div>
+  <div class="legend-note">✦ = ingrédients accessibles supermarché / pharmacie. L'huile de bébé peut être remplacée par huile végétale, glycérine ou alcool 90° selon l'usage.</div>
+</div>
+
+<!-- Search -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" type="text" id="search" placeholder="Rechercher une potion, un ingrédient…" autocomplete="off">
+</div>
+
+<!-- Filters -->
+<div class="filter-section">
+  <div class="filter-group-label">Par type de magie</div>
+  <div class="filters" id="f-science">
+    <button class="filter-btn active" data-group="science" data-filter="all">Toutes</button>
+    <button class="filter-btn" data-group="science" data-filter="reaction">Réactions</button>
+    <button class="filter-btn" data-group="science" data-filter="alginate">Alginate ★</button>
+    <button class="filter-btn" data-group="science" data-filter="densite">Densité</button>
+    <button class="filter-btn" data-group="science" data-filter="indicateur">pH</button>
+    <button class="filter-btn" data-group="science" data-filter="texture">Textures</button>
+    <button class="filter-btn" data-group="science" data-filter="lumiere">Lumineux</button>
+    <button class="filter-btn" data-group="science" data-filter="cristaux">Cristaux</button>
+    <button class="filter-btn" data-group="science" data-filter="tension">Tension surf.</button>
+    <button class="filter-btn" data-group="science" data-filter="osmose">Osmose</button>
+    <button class="filter-btn" data-group="science" data-filter="electrostatique">Électrostatique</button>
+    <button class="filter-btn" data-group="science" data-filter="polymere">Polymères</button>
+    <button class="filter-btn" data-group="science" data-filter="culinaire">🍬 Culinaire</button>
+  </div>
+  <div class="filter-group-label">Par dangerosité</div>
+  <div class="filters" id="f-danger">
+    <button class="filter-btn active" data-group="danger" data-filter="all">Tous niveaux</button>
+    <button class="filter-btn" data-group="danger" data-filter="d0">🟢 Inoffensif</button>
+    <button class="filter-btn" data-group="danger" data-filter="d1">🟡 Très faible</button>
+    <button class="filter-btn" data-group="danger" data-filter="d2">🟠 Faible</button>
+    <button class="filter-btn" data-group="danger" data-filter="d3">🔴 Modéré</button>
+  </div>
+  <div class="filter-group-label">Par comestibilité</div>
+  <div class="filters" id="f-com">
+    <button class="filter-btn active" data-group="com" data-filter="all">Tous</button>
+    <button class="filter-btn" data-group="com" data-filter="comestible">🍬 Comestible</button>
+    <button class="filter-btn" data-group="com" data-filter="inoffensif">✅ Inoffensif</button>
+    <button class="filter-btn" data-group="com" data-filter="deconseille">🚫 Déconseillé</button>
+    <button class="filter-btn" data-group="com" data-filter="nocif">☠️ Nocif</button>
+  </div>
+  <div class="filter-group-label">Par niveau</div>
+  <div class="filters" id="f-diff">
+    <button class="filter-btn active" data-group="diff" data-filter="all">Tous niveaux</button>
+    <button class="filter-btn" data-group="diff" data-filter="facile">⭐ Facile</button>
+    <button class="filter-btn" data-group="diff" data-filter="moyen">⭐⭐ Intermédiaire</button>
+    <button class="filter-btn" data-group="diff" data-filter="pro">🔥 Expert</button>
+    <button class="filter-btn" data-group="diff" data-filter="new">✦ Nouvelles</button>
+  </div>
+</div>
+
+<div class="recipe-grid" id="grid"></div>
+
+<footer class="grimoire-footer">
+  <div class="footer-ornament">✦ ✧ ✦</div>
+  <div class="footer-text">Que la science et la magie ne fassent qu'un — toujours sous la supervision d'un adulte bienveillant</div>
+</footer>
+</div>
+
+<script>
+const DANGER_LABELS=["Inoffensif","Très faible","Faible","Modéré","Prudence"];
+const DANGER_COLORS=["#2e7d32","#558b2f","#f9a825","#e65100","#b71c1c"];
+const DANGER_SUPER=["Dès 4 ans seul — produits comestibles","Surveiller — non toxique mais pas comestible","Adulte présent — protéger les yeux","Adulte actif — gants et lunettes conseillés","Adulte seul ou supervision stricte"];
+const DIFF_LABELS={facile:"Facile",moyen:"Intermédiaire",pro:"Expert"};
+const SCI_LABELS={reaction:"Réaction chimique",alginate:"Alginate ★",densite:"Densité",indicateur:"Indicateur pH",texture:"Texture",lumiere:"Phosphorescence",cristaux:"Cristallisation",tension:"Tension superficielle",osmose:"Osmose",electrostatique:"Électrostatique",polymere:"Polymère",culinaire:"Potion Culinaire"};
+/* com: comestible | inoffensif | deconseille | nocif | toxique-inhalation | irritant-contact */
+const COM_INFO={
+  comestible:{icon:"🍬",label:"Comestible",cls:"cb-comestible",desc:"Peut se manger ou se boire sans risque"},
+  inoffensif:{icon:"✅",label:"Inoffensif",cls:"cb-inoffensif",desc:"Contact peau OK — ne pas avaler"},
+  deconseille:{icon:"🚫",label:"Déconseillé à ingérer",cls:"cb-deconseille",desc:"Mauvais goût ou léger irritant digestif"},
+  nocif:{icon:"☠️",label:"Nocif si ingéré",cls:"cb-nocif",desc:"Danger réel en cas d'ingestion — tenir hors de portée"},
+  "toxique-inhalation":{icon:"💨",label:"Vapeurs irritantes",cls:"cb-toxique-inhalation",desc:"Bien ventiler — éviter d'inhaler les vapeurs"},
+  "irritant-contact":{icon:"🧤",label:"Irritant au contact",cls:"cb-toxique-contact",desc:"Éviter contact prolongé peau / yeux"},
+};
+
+const POTIONS=[
+/* ═══ SÉRIE 1 — Classiques du kit ═══ */
+{nom:"La Potion Tempête d'Éclair",emoji:"⚡",bg:"rgba(186,117,23,.15)",desc:"Un volcan effervescent qui crache une mousse bouillonnante et colorée !",diff:"facile",science:"reaction",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Bicarbonate de soude (2 c. à café)",k:1},{t:"Acide citrique (1 c. à café)",k:1},{t:"Colorant alimentaire",k:1},{t:"Eau (50 ml)"},{t:"Huile végétale (optionnel, ralentit la réaction)"}],
+steps:["Verse l'eau dans ton chaudron.","Ajoute quelques gouttes de colorant.","Verse l'acide citrique et remue doucement.","Ajoute le bicarbonate d'un coup — observe la tempête !"],
+savoir:"L'acide citrique et le bicarbonate libèrent du CO₂. Ce gaz crée les bulles et la mousse spectaculaire !",tip:null},
+
+{nom:"La Potion Arc-en-Ciel",emoji:"🌈",bg:"rgba(92,58,138,.12)",desc:"Des couches de liquides colorés qui ne se mélangent jamais — la magie de la densité !",diff:"moyen",science:"densite",danger:0,com:"inoffensif",isNew:false,
+ingredients:[{t:"Huile végétale"},{t:"Eau colorée bleue (50 ml)",k:1},{t:"Eau sucrée colorée rouge (50 ml + sucre)"},{t:"Glycérine végétale (optionnel, couche dense)"},{t:"Sable fin ou sel"}],
+steps:["Verse l'eau sucrée rouge au fond.","Ajoute très doucement l'eau bleue par le côté.","Verse l'huile doucement par-dessus.","Saupoudre le sable — observe où il se pose !"],
+savoir:"Les liquides se séparent par densité : eau sucrée (lourde) → eau → huile (légère). La glycérine est encore plus dense.",tip:"La glycérine végétale est idéale pour une 4e couche au fond."},
+
+{nom:"La Potion Caméléon",emoji:"🦎",bg:"rgba(29,158,117,.12)",desc:"Une potion qui change de couleur comme par magie selon ce qu'on y ajoute !",diff:"moyen",science:"indicateur",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Colorant bleu indicateur de pH",k:1},{t:"Acide citrique dissous dans l'eau",k:1},{t:"Bicarbonate dissous dans l'eau",k:1},{t:"Eau"}],
+steps:["Prépare ta potion bleue.","Ajoute l'acide citrique goutte à goutte — observe !","Ajoute du bicarbonate — la couleur change encore !"],
+savoir:"Certains colorants changent de couleur selon le pH — comme les bandelettes de test de piscine !",tip:null},
+
+{nom:"La Potion Ballon Magique",emoji:"🎈",bg:"rgba(61,32,96,.12)",desc:"Un ballon qui se gonfle tout seul sans souffler — de la pure magie !",diff:"facile",science:"reaction",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Bicarbonate de soude (1 c. à café)",k:1},{t:"Acide citrique (½ c. à café)",k:1},{t:"Eau (20 ml)"},{t:"Un ballon"}],
+steps:["Verse l'eau dans le flacon.","Dissous l'acide citrique.","Mets le bicarbonate dans le ballon.","Enfile le ballon sur le flacon.","Soulève le ballon — il se gonfle tout seul !"],
+savoir:"La réaction produit du CO₂ qui remplit le ballon — même principe que la levure dans le pain.",tip:null},
+
+{nom:"La Potion Étoile de Cristal",emoji:"💎",bg:"rgba(55,138,221,.12)",desc:"Fais pousser de vrais cristaux sur une baguette en quelques heures !",diff:"pro",science:"cristaux",danger:1,com:"nocif",isNew:false,
+ingredients:[{t:"Alun de potassium",k:1},{t:"Eau chaude (80 ml)"},{t:"Colorant (optionnel)",k:1},{t:"Baguette ou fil"},{t:"Bécher"}],
+steps:["Dissous un maximum d'alun dans l'eau chaude.","Ajoute le colorant.","Trempe la baguette — laisse reposer sans toucher.","Attends 4–8 heures : les cristaux poussent !"],
+savoir:"En refroidissant, l'eau ne peut plus retenir autant de sel dissous. L'excès se solidifie en cristal parfait !",tip:"Prépare le soir pour admirer les cristaux le matin !"},
+
+{nom:"La Potion Brouillard Mystérieux",emoji:"🌫️",bg:"rgba(136,135,128,.12)",desc:"Couches de couleurs et d'huile dans un flacon tourbillonnant qui ne se mélangent jamais.",diff:"facile",science:"densite",danger:0,com:"inoffensif",isNew:false,
+ingredients:[{t:"Huile végétale (moitié du flacon)"},{t:"Eau colorée (moitié du flacon)",k:1},{t:"Sable fin"},{t:"Flacon avec bouchon"}],
+steps:["Verse l'eau colorée dans le flacon.","Ajoute le sable.","Verse l'huile doucement.","Ferme et retourne lentement — les couches se reforment !"],
+savoir:"L'huile et l'eau sont non miscibles — leurs molécules n'ont pas d'affinité. L'huile flotte toujours.",tip:null},
+
+{nom:"La Potion de Mousse Géante",emoji:"🫧",bg:"rgba(99,153,34,.12)",desc:"Une mousse qui déborde du chaudron et n'arrête jamais de grandir !",diff:"moyen",science:"reaction",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Base lavante (2 c. à soupe)"},{t:"Bicarbonate de soude (1 c.)",k:1},{t:"Acide citrique (1 c.)",k:1},{t:"Colorant",k:1},{t:"Eau (40 ml)"}],
+steps:["Mélange eau + colorant + base lavante.","Mélange acide + bicarbonate à sec séparément.","Verse le mélange sec dans le liquide d'un coup.","Recule vite — observe la mousse !"],
+savoir:"Le CO₂ produit est emprisonné par les tensioactifs de la base lavante. Résultat : mousse spectaculaire !",tip:null},
+
+{nom:"La Potion Bave de Dragon",emoji:"🐉",bg:"rgba(139,58,26,.12)",desc:"Un liquide qui forme des perles visqueuses et étranges sous vos doigts.",diff:"pro",science:"polymere",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Base lavante (2 c. à soupe)"},{t:"Huile végétale (quelques gouttes)"},{t:"Colorant",k:1},{t:"Acide citrique (pincée)",k:1},{t:"Eau (30 ml)"}],
+steps:["Mélange base lavante + eau + colorant lentement.","Verse l'huile en filet.","Ajoute une pincée d'acide citrique — remue très lentement.","Observe la texture visqueuse se former !"],
+savoir:"La base lavante contient des polymères qui emprisonnent l'air et l'huile, créant une texture gélatineuse.",tip:null},
+
+/* ═══ SÉRIE 2 — Alginate & spéciaux ═══ */
+{nom:"Les Œufs du Sorcier ★",emoji:"🥚",bg:"rgba(29,158,117,.15)",desc:"De vraies sphères liquides qui tiennent toutes seules — la sphérification !",diff:"moyen",science:"alginate",danger:1,com:"inoffensif",isNew:false,star:true,
+ingredients:[{t:"Alginate de sodium (½ c. dans 200 ml eau)",k:1},{t:"Chlorure de calcium (1 c. dans 200 ml eau froide)",k:1},{t:"Colorant",k:1},{t:"Seringue ou cuillère"}],
+steps:["Dissous le chlorure de calcium dans 200 ml d'eau froide.","Mélange alginate + eau colorée. Laisse reposer 15 min.","Laisse tomber des gouttes dans le bain de calcium.","Attends 1–2 min. Récupère et rince à l'eau claire."],
+savoir:"La sphérification (technique de Ferran Adrià) : l'alginate forme une membrane gélatineuse au contact du calcium. Les perles de bubble tea sont faites pareil !",tip:"Plus longtemps dans le bain → membrane plus épaisse. À 5 min, la sphère se solidifie entièrement."},
+
+{nom:"La Méduse Prisonnière ★",emoji:"🪼",bg:"rgba(61,32,96,.15)",desc:"Une créature gélatineuse qui flotte et se déplace dans un flacon magique.",diff:"pro",science:"alginate",danger:2,com:"deconseille",isNew:false,star:true,
+ingredients:[{t:"Alginate de sodium (solution colorée)",k:1},{t:"Chlorure de calcium (solution)",k:1},{t:"Alcool à 90° (couche supérieure)"},{t:"Grand flacon ou tube"}],
+steps:["Prépare solution d'alginate bleutée.","Remplis le flacon aux 2/3 avec eau + chlorure de calcium.","Verse délicatement l'alcool à 90° pour former une couche.","Injecte l'alginate au centre avec la seringue.","Observe la 'méduse' se former à l'interface !"],
+savoir:"La membrane se forme uniquement là où l'alginate touche le calcium. En créant une interface eau/alcool, on contrôle la forme.",tip:"L'alcool à 90° donne un rendu plus cristallin que l'huile."},
+
+{nom:"La Potion Ver Luisant",emoji:"✨",bg:"rgba(186,117,23,.15)",desc:"Un liquide qui brille et scintille dans l'obscurité — du vrai sulfure de zinc !",diff:"facile",science:"lumiere",danger:2,com:"nocif",isNew:false,
+ingredients:[{t:"Sulfure de zinc (1 pincée)",k:1},{t:"Eau (100 ml)"},{t:"Produit vaisselle (quelques gouttes)"},{t:"Colorant (optionnel)",k:1}],
+steps:["Verse eau + produit vaisselle dans le flacon.","Saupoudre le sulfure de zinc — agite doucement.","Expose à une lampe 30 secondes.","Éteins la lumière — admire la lueur !"],
+savoir:"Le sulfure de zinc (ZnS) est phosphorescent : il absorbe et restitue lentement la lumière.",tip:"Une lampe UV donne le meilleur effet."},
+
+{nom:"La Grotte de Corail ★",emoji:"🪸",bg:"rgba(55,138,221,.15)",desc:"Fais pousser des coraux et sculptures organiques en quelques secondes !",diff:"moyen",science:"alginate",danger:1,com:"inoffensif",isNew:false,star:true,
+ingredients:[{t:"Chlorure de calcium (solution concentrée)",k:1},{t:"Alginate de sodium (plusieurs couleurs)",k:1},{t:"Seringues ou pipettes"},{t:"Grand bocal transparent"}],
+steps:["Remplis le bocal avec la solution de chlorure de calcium.","Prépare plusieurs flacons d'alginate de couleurs différentes.","Injecte lentement avec des mouvements artistiques.","Des coraux et tentacules se forment instantanément !"],
+savoir:"La membrane se forme partout où l'alginate touche le calcium. En jouant la vitesse et direction, on crée des formes complexes.",tip:null},
+
+{nom:"La Bombe Fantôme",emoji:"💣",bg:"rgba(136,135,128,.15)",desc:"Un solide plongé dans l'eau qui libère couleurs et bulles — la bombe de bain !",diff:"pro",science:"texture",danger:2,com:"deconseille",isNew:false,
+ingredients:[{t:"Bicarbonate de sodium (3 c.)",k:1},{t:"Acide citrique (2 c.)",k:1},{t:"Farine (1 c.)",k:1},{t:"Colorant",k:1},{t:"Alcool à 90° (quelques gouttes — JAMAIS d'eau !)"}],
+steps:["Mélange à sec : bicarbonate + acide + farine + colorant.","Ajoute quelques gouttes d'alcool 90° — pétris rapidement.","Tasse dans un moule.","Laisse sécher 2–3 heures.","Plonge dans un bac d'eau — spectacle !"],
+savoir:"L'alcool lie les ingrédients sans déclencher la réaction. Dans l'eau, la réaction libère CO₂ + colorant.",tip:"Ajoute quelques gouttes d'huile essentielle pour une bombe parfumée."},
+
+{nom:"La Mousse des Marais",emoji:"🌿",bg:"rgba(99,153,34,.15)",desc:"Une mousse verte épaisse qui monte lentement comme un marécage vivant.",diff:"facile",science:"reaction",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Bicarbonate de sodium (2 c.)",k:1},{t:"Acide citrique (2 c.)",k:1},{t:"Produit vaisselle (1 c. à soupe)"},{t:"Colorant vert",k:1},{t:"Eau (50 ml)"}],
+steps:["Mélange eau + produit vaisselle + colorant vert.","Mélange acide + bicarbonate à sec.","Verse le mélange sec dans le liquide.","Ne remue pas — observe la mousse monter !"],
+savoir:"Le produit vaisselle crée des parois de bulles stables. Le CO₂ les gonfle en mousse épaisse et persistante.",tip:null},
+
+{nom:"La Pâte de l'Alchimiste",emoji:"🧪",bg:"rgba(139,58,26,.15)",desc:"Une pâte qui durcit sous pression mais se liquéfie au repos — anti-physique !",diff:"facile",science:"texture",danger:0,com:"deconseille",isNew:false,
+ingredients:[{t:"Maïzena (4 c. à soupe)"},{t:"Eau (2 c. à soupe — à ajuster)"},{t:"Colorant",k:1}],
+steps:["Verse la maïzena dans le bol.","Ajoute l'eau colorée petit à petit.","Appuie fort : ça durcit ! Relâche : ça devient liquide.","Roule-le en boule et regarde-le s'effondrer !"],
+savoir:"L'Oobleck est un fluide non-newtonien : sa viscosité change sous contrainte. Même principe que le sable mouvant !",tip:"La Maïzena est bien plus spectaculaire que la farine classique."},
+
+{nom:"La Potion Tour de Passe-Passe",emoji:"🎩",bg:"rgba(212,83,126,.12)",desc:"Un liquide rose vif qui devient transparent instantanément — la chimie du pH !",diff:"moyen",science:"indicateur",danger:1,com:"deconseille",isNew:false,
+ingredients:[{t:"Bicarbonate de sodium dans 100 ml d'eau",k:1},{t:"Acide citrique dans 50 ml d'eau",k:1},{t:"Colorant rouge ou rose",k:1},{t:"Verre transparent"}],
+steps:["Prépare la potion rose : eau + bicarbonate + colorant rouge.","Présente-la à ton audience.","Verse lentement l'acide citrique dedans.","Le rouge disparaît — liquide clair !"],
+savoir:"Certains colorants alimentaires sont des indicateurs de pH : colorés en milieu basique, incolores en milieu acide.",tip:null},
+
+/* ═══ SÉRIE 3 — Ingrédients accessibles ═══ */
+{nom:"L'Indicateur de Chou Sorcier",emoji:"🟣",bg:"rgba(92,58,138,.18)",desc:"Le jus de chou rouge révèle si une substance est acide, neutre ou basique avec 6 couleurs !",diff:"moyen",science:"indicateur",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Feuilles de chou rouge (3–4 feuilles)"},{t:"Eau chaude (200 ml)"},{t:"Vinaigre blanc (test acide)"},{t:"Bicarbonate de soude (test base)",k:1},{t:"Jus de citron"},{t:"5–6 petits verres transparents"}],
+steps:["Coupe le chou et verse l'eau chaude dessus — laisse infuser 10 min.","Filtre le jus : c'est ton indicateur violet !","Verse un peu de jus dans chaque verre.","Ajoute une substance différente dans chaque verre.","Observe l'arc-en-ciel : rouge = très acide → violet = neutre → vert = basique !"],
+savoir:"Le chou rouge contient des anthocyanes, des pigments naturels qui changent de couleur selon le pH — comme les indicateurs de laboratoire !",tip:"100% comestible et non toxique. Parfait pour une initiation dès 4 ans !"},
+
+{nom:"L'Éruption de l'Éléphant",emoji:"🐘",bg:"rgba(230,81,0,.13)",desc:"Une colonne de mousse qui jaillit comme une explosion de lave — le volcan des adultes !",diff:"moyen",science:"reaction",danger:3,com:"irritant-contact",isNew:true,
+ingredients:[{t:"Eau oxygénée 3% / 10 vol (30 ml) — pharmacie"},{t:"Levure de boulanger sèche (1 sachet)"},{t:"Eau tiède (2 c. à soupe)"},{t:"Produit vaisselle (1 c. à soupe)"},{t:"Colorant",k:1}],
+steps:["⚠️ ADULTE pour verser l'eau oxygénée.","Verse eau oxygénée + colorant + produit vaisselle dans la bouteille.","Dans un petit verre, mélange levure + eau tiède — attends 2 min.","Place la bouteille dans un bac.","Verse le mélange levure et recule !"],
+savoir:"La levure décompose H₂O₂ très rapidement en eau et oxygène. L'O₂ libéré en masse gonfle les bulles — la mousse est tiède car la réaction est exothermique !",tip:"L'eau oxygénée à 3% (10 vol) est la version sécurisée. Éviter les concentrations supérieures."},
+
+{nom:"La Danse des Raisins",emoji:"🍇",bg:"rgba(61,32,96,.15)",desc:"Des raisins qui montent et descendent indéfiniment dans un liquide pétillant !",diff:"facile",science:"densite",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Eau gazeuse très pétillante (300 ml)"},{t:"Raisins secs (une poignée)"},{t:"Verre transparent haut"}],
+steps:["Verse l'eau gazeuse dans le grand verre.","Jette les raisins secs dedans.","Observe les raisins couler… puis remonter… puis couler encore…","Le spectacle dure 5 à 10 minutes !"],
+savoir:"Les bulles de CO₂ s'accrochent à la surface rugueuse des raisins et forment des flotteurs. Quand assez de bulles sont accrochées, le raisin remonte. En surface, les bulles éclatent — il coule à nouveau !",tip:"Fonctionne aussi avec des cornichons ou des grains de maïs. Totalement comestible !"},
+
+{nom:"Le Lait Magique de la Galaxie",emoji:"🌌",bg:"rgba(212,83,126,.15)",desc:"Des couleurs qui explosent et tourbillonnent dans du lait comme une galaxie vivante !",diff:"facile",science:"tension",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Lait entier (150 ml — important : entier !)"},{t:"Colorants alimentaires (3–4 couleurs)",k:1},{t:"Produit vaisselle (quelques gouttes)"},{t:"Coton-tige"},{t:"Assiette creuse"}],
+steps:["Verse le lait dans l'assiette — laisse reposer 1 min.","Dépose des gouttes de colorants différents sur le lait.","Trempe le coton-tige dans le produit vaisselle.","Touche délicatement la surface du lait.","Admire les couleurs tourbillonner en galaxie !"],
+savoir:"Le savon casse la tension superficielle du lait. Les molécules fuient pour couvrir la surface, entraînant les colorants dans un tourbillon. Le lait entier fonctionne mieux grâce aux graisses.",tip:"Dès 4 ans ! Touche plusieurs points pour créer plusieurs galaxies."},
+
+{nom:"L'Œuf Caoutchouteux",emoji:"🥚",bg:"rgba(186,117,23,.13)",desc:"Un œuf dont la coquille disparaît en 48h — et qui rebondit comme une balle !",diff:"facile",science:"reaction",danger:0,com:"deconseille",isNew:true,
+ingredients:[{t:"1 œuf cru entier"},{t:"Vinaigre blanc (pour couvrir l'œuf)"},{t:"Grand verre ou bocal"},{t:"Colorant (optionnel)",k:1}],
+steps:["Place l'œuf dans le verre. Des bulles apparaissent — ça commence !","Verse le vinaigre pour couvrir complètement l'œuf.","Ferme et attends 48 heures.","Rince l'œuf délicatement.","La coquille a disparu ! L'œuf rebondit !"],
+savoir:"L'acide acétique du vinaigre dissout le carbonate de calcium de la coquille. La membrane interne reste intacte — l'œuf devient caoutchouteux et translucide.",tip:"Après 48h dans le vinaigre, plonge l'œuf 12h dans du jus de raisin : il absorbe par osmose et change de couleur !"},
+
+{nom:"Le Nuage de Pluie Colorée",emoji:"⛅",bg:"rgba(55,138,221,.15)",desc:"De la pluie arc-en-ciel qui tombe au ralenti d'un nuage dans un bocal.",diff:"facile",science:"densite",danger:0,com:"inoffensif",isNew:true,
+ingredients:[{t:"Eau (300 ml)"},{t:"Mousse à raser (un gros nuage !)"},{t:"Colorants alimentaires (3–4 couleurs)",k:1},{t:"Pipette ou seringue"},{t:"Grand bocal transparent"}],
+steps:["Remplis le bocal d'eau aux 3/4.","Dépose une épaisse couche de mousse à raser en nuage.","Dilue chaque colorant dans un peu d'eau.","Injecte les couleurs dans la mousse avec la pipette.","Attends 2–3 minutes et regarde la pluie tomber !"],
+savoir:"La mousse est moins dense que l'eau et flotte. Le colorant s'accumule jusqu'à être trop lourd et traverse la mousse en pluie — densité et gravité à l'œuvre !",tip:"Dès 3–4 ans. Plus la mousse est épaisse, plus la pluie est lente et spectaculaire."},
+
+{nom:"La Lampe à Lave des Sorciers",emoji:"🌋",bg:"rgba(212,83,126,.13)",desc:"Des blobs colorés qui montent et descendent indéfiniment — une vraie lampe à lave maison !",diff:"moyen",science:"densite",danger:1,com:"deconseille",isNew:true,
+ingredients:[{t:"Huile végétale (200 ml)"},{t:"Eau colorée (100 ml)",k:1},{t:"Cachet effervescent OU bicarbonate + acide citrique",k:1},{t:"Flacon transparent"}],
+steps:["Verse l'eau colorée dans le flacon.","Verse l'huile par-dessus — elle flotte.","Casse un cachet effervescent en 3–4 morceaux.","Jette un morceau dans le flacon.","Observe les blobs colorés monter et descendre !"],
+savoir:"Le cachet réagit avec l'eau (pas l'huile) et libère du CO₂. Les bulles font monter l'eau colorée dans l'huile. En surface, le gaz s'échappe et l'eau redescend — c'est le principe de la lampe à lave !",tip:"Remplace le cachet par ½ c. de bicarbonate + ½ c. d'acide citrique sec du kit."},
+
+{nom:"La Neige Magique Instantanée",emoji:"❄️",bg:"rgba(200,200,230,.15)",desc:"Une poudre qui absorbe 100× son poids en eau et crée une neige froide en secondes !",diff:"facile",science:"polymere",danger:1,com:"nocif",isNew:true,
+ingredients:[{t:"Polyacrylate de sodium (1–2 c. à café — magasin loisirs ou couche bébé)"},{t:"Eau froide (100–200 ml)"},{t:"Bol"},{t:"Colorant bleu (optionnel)",k:1}],
+steps:["Verse la poudre dans le bol.","Ajoute l'eau colorée d'un coup.","Observe la transformation instantanée en neige !","La neige reste froide plusieurs minutes.","Pour dissoudre : ajoute du sel."],
+savoir:"Le polyacrylate de sodium absorbe 200–300 fois son poids en eau en formant un gel. Même matériau que dans les couches bébé !",tip:"Disponible en magasin de loisirs créatifs ('snow powder'). Non toxique mais ne pas avaler."},
+
+{nom:"L'Encre Invisible au Citron",emoji:"🔍",bg:"rgba(184,134,11,.13)",desc:"Écris un message secret qui n'apparaît qu'à la chaleur — comme un vrai espion !",diff:"facile",science:"reaction",danger:2,com:"comestible",isNew:true,
+ingredients:[{t:"Jus de citron (ou vinaigre blanc)"},{t:"Pinceau fin ou coton-tige"},{t:"Feuille de papier blanc"},{t:"Sèche-cheveux (adulte uniquement)"}],
+steps:["Trempe le pinceau dans le jus de citron.","Écris ton message secret sur la feuille.","Laisse sécher complètement — message invisible.","ADULTE : passe le sèche-cheveux chaud 2–3 min.","Le message révèle ses secrets en brun doré !"],
+savoir:"Le jus de citron contient des composés carbonés qui s'oxydent (brunissent) à basse température, bien avant le papier.",tip:"Danger 2 uniquement à cause du sèche-cheveux. L'encre est comestible ! Fonctionne aussi avec lait ou eau sucrée."},
+
+{nom:"La Pluie de Cristaux de Sel",emoji:"🧊",bg:"rgba(29,158,117,.13)",desc:"Fais pousser des cristaux de sel géants sur une corde — plus vite que l'alun !",diff:"moyen",science:"cristaux",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Gros sel (150 g)"},{t:"Eau très chaude (200 ml)"},{t:"Fil de laine ou baguette"},{t:"Bocal transparent"},{t:"Colorant (optionnel)",k:1}],
+steps:["Dissous un maximum de sel dans l'eau très chaude.","Ajoute le colorant si tu veux des cristaux colorés.","Verse dans le bocal. Trempe le fil.","Couvre sans fermer hermétiquement.","Laisse reposer 24–48h sans toucher — les cristaux poussent !"],
+savoir:"Le sel est très soluble dans l'eau chaude. En refroidissant, l'excès se solidifie en cristaux cubiques parfaits sur le fil.",tip:"100% comestible ! Poussent plus vite que l'alun (24h vs 8h)."},
+
+{nom:"L'Électricité Statique des Magiciens",emoji:"⚡",bg:"rgba(55,138,221,.13)",desc:"Fais voler des confettis, plier un filet d'eau et faire danser du poivre avec de l'électricité !",diff:"facile",science:"electrostatique",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Ballon gonflé"},{t:"Pull ou cheveux"},{t:"Confettis ou petits papiers"},{t:"Sel et poivre mélangés"},{t:"Robinet d'eau (filet fin)"}],
+steps:["Frotte le ballon contre ton pull 15 sec.","EXP 1 : Approche le ballon des confettis — ils sautent !","EXP 2 : Approche du mélange sel+poivre — le poivre saute avant le sel !","EXP 3 : Ouvre le robinet en filet fin — le ballon courbe l'eau !","Touche le ballon avec le doigt — clac !"],
+savoir:"Le ballon chargé négativement attire les objets légers par induction. L'eau est polaire et dévie vers le champ électrique. Le poivre saute avant le sel car il est plus léger !",tip:"Fonctionne mieux par temps sec. Dès 4 ans."},
+
+{nom:"Le Sérum Osmotique",emoji:"🔬",bg:"rgba(29,158,117,.13)",desc:"Fais se ratatiner ou gonfler des raisins en changeant la concentration en sel de l'eau !",diff:"moyen",science:"osmose",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Raisins frais (une grappe)"},{t:"Sel (4 c. à soupe)"},{t:"Eau (2 verres)"},{t:"2 bols"}],
+steps:["Bol 1 : eau pure. Bol 2 : eau très salée.","Mets 5 raisins dans chaque bol.","Attends 2–3 heures.","Les raisins dans l'eau salée sont ratatinés, ceux dans l'eau pure sont gonflés !"],
+savoir:"L'osmose fait passer l'eau à travers la membrane du raisin vers la zone la plus concentrée. Dans l'eau salée, l'eau sort (il se ratatine). Dans l'eau pure, elle entre (il gonfle) — comme nos cellules !",tip:"100% comestible. Fonctionne aussi avec pomme de terre ou carotte."},
+
+/* ═══ SÉRIE 4 — Potions inventées ═══ */
+{nom:"Le Sang de Salamandre",emoji:"🦎",bg:"rgba(180,30,30,.15)",desc:"Un liquide rouge sang qui se solidifie en tentacules quand il touche l'eau froide !",diff:"moyen",science:"alginate",danger:1,com:"inoffensif",isNew:true,
+ingredients:[{t:"Alginate de sodium dans eau colorée rouge (200 ml)",k:1},{t:"Chlorure de calcium (solution froide)",k:1},{t:"Colorant rouge intense",k:1},{t:"Seringue à embout fin"},{t:"Bac d'eau très froide (avec glaçons)"}],
+steps:["Prépare l'alginate rouge sang — très concentrée.","Remplis le bac d'eau froide + chlorure de calcium.","Charge la seringue de sang de salamandre.","Injecte en zigzag rapide dans le bac.","Des filaments rouges comme des tentacules se solidifient !","Extrait avec une pince et dispose dans un flacon."],
+savoir:"La membrane d'alginate se forme en millisecondes au contact du calcium. En injectant vite et en zigzag, on crée des filaments organiques. L'eau froide ralentit la réaction et affine les filaments.",tip:"Plus l'eau est froide, plus les filaments sont fins. Essaie en spirale pour créer des ressorts gélatineux !"},
+
+{nom:"La Potion du Temps Figé",emoji:"⏳",bg:"rgba(120,100,200,.15)",desc:"Verse ce liquide dans l'eau et regarde les couleurs se déplacer AU RALENTI pendant 2 minutes entières.",diff:"moyen",science:"densite",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Glycérine végétale (100 ml) — pharmacie"},{t:"Colorant très concentré (rouge, bleu, vert)",k:1},{t:"Eau froide (200 ml)"},{t:"Grand bocal transparent"},{t:"Pipette ou seringue"}],
+steps:["Remplis le bocal d'eau froide.","Mélange la glycérine avec plusieurs colorants — liquide épais et coloré.","Avec la pipette, dépose TRÈS lentement une goutte sur la surface de l'eau.","Regarde la goutte descendre en spirale au ralenti pendant 30 sec à 2 min !","Ajoute plusieurs couleurs — une aurore boréale en mouvement."],
+savoir:"La glycérine est 1000 fois plus visqueuse que l'eau et plus dense. Elle descend en spirale hypnotique. Les couleurs ne se mélangent pas car la glycérine repousse l'eau le temps de couler.",tip:"Ne jamais mélanger — le spectacle s'arrête. Encore plus beau avec une lampe torche dirigée sur le bocal !"},
+
+{nom:"La Tempête dans un Flacon",emoji:"🌀",bg:"rgba(40,80,160,.15)",desc:"Un tourbillon de vrai cyclone piégé dans une bouteille que tu contrôles avec tes mains !",diff:"facile",science:"densite",danger:0,com:"inoffensif",isNew:true,
+ingredients:[{t:"2 bouteilles plastique 1,5L identiques"},{t:"Eau (remplir une bouteille aux 3/4)"},{t:"Colorant bleu ou vert",k:1},{t:"Produit vaisselle (3 gouttes)"},{t:"Ruban adhésif résistant"}],
+steps:["Verse eau colorée + 3 gouttes de produit vaisselle + paillettes dans la 1ère bouteille.","Pose la 2ème bouteille vide à l'envers sur la 1ère — bouchons face à face.","Scotche très solidement les deux bouchons.","Retourne d'un coup — bouteille pleine en haut, vide en bas.","Fais tourner rapidement en cercles — un cyclone se forme !"],
+savoir:"En tournant, la force centrifuge pousse l'eau vers les bords et laisse un trou d'air au centre. L'air monte pendant que l'eau descend en tourbillon — exactement comme un vrai cyclone ou une tornade !",tip:"Le produit vaisselle élimine les bulles parasites. Essaie avec eau chaude vs froide : la viscosité change la forme !"},
+
+{nom:"Le Feu Arctique",emoji:"🧊🔥",bg:"rgba(0,150,200,.15)",desc:"Un liquide bleu glacé qui brûle… à froid ! Flamme bleue colorée au sel de sodium.",diff:"pro",science:"reaction",danger:3,com:"nocif",isNew:true,
+ingredients:[{t:"Alcool à 90° (50 ml)"},{t:"Sel de cuisine (2 c. à soupe)"},{t:"Colorant bleu vif (optionnel)",k:1},{t:"Grand plat pyrex résistant à la chaleur"},{t:"Allumette longue (adulte uniquement)"}],
+steps:["⚠️ ADULTE SEULEMENT. Éloigner les enfants.","Verse l'alcool dans le plat résistant à la chaleur.","Dissous le sel directement dans l'alcool.","Dans un espace ventilé et loin de tout inflammable : allume avec une longue allumette.","Observe la flamme jaune-orange du sodium !","Elle s'éteint seule quand tout l'alcool est consumé."],
+savoir:"L'alcool brûle avec une flamme bleue presque invisible. Le sel de sodium colore la flamme en jaune-orange vif par émission atomique — chaque atome excité émet exactement cette couleur en revenant à son état normal. C'est le principe des feux d'artifice !",tip:"Danger 3 : flamme réelle. Réservé aux adultes. Le sodium donne du jaune-orange. Des sels de cuivre (non accessibles) donneraient une flamme verte."},
+
+{nom:"La Potion Qui Respire",emoji:"🫁",bg:"rgba(255,100,100,.15)",desc:"Un liquide transparent dans lequel des bulles montent en rythme régulier — comme des poumons qui respirent !",diff:"moyen",science:"reaction",danger:1,com:"deconseille",isNew:true,
+ingredients:[{t:"Bicarbonate de sodium (1 c. à café)",k:1},{t:"Vinaigre blanc dilué (50% eau, 50% vinaigre)"},{t:"Huile végétale épaisse (100 ml)"},{t:"Colorant rouge",k:1},{t:"Flacon transparent"},{t:"Pipette"}],
+steps:["Remplis le flacon aux 2/3 avec l'huile végétale.","Prépare le mélange vinaigre dilué + colorant rouge.","Dissous le bicarbonate dans 30 ml d'eau.","Injecte alternativement quelques gouttes d'acide puis de bicarbonate dans l'huile.","Les gouttes rouges tombent, réagissent, montent, puis redescendent — le flacon respire !"],
+savoir:"Les gouttes d'eau acide descendent dans l'huile. Au contact du bicarbonate, elles produisent du CO₂ qui les fait remonter. En surface, le gaz s'échappe et elles redescendent — le rythme naturel de la réaction acide-base.",tip:"Joue sur les quantités pour accélérer ou ralentir la 'respiration'. Plusieurs couleurs = organismes multicolores !"},
+
+{nom:"L'Éclair de Frankenstein",emoji:"🔩",bg:"rgba(60,180,60,.15)",desc:"Fais sauter un courant électrique entre deux crayons et vois l'eau se décomposer devant toi !",diff:"pro",science:"electrostatique",danger:2,com:"deconseille",isNew:true,
+ingredients:[{t:"2 crayons de papier taillés aux deux bouts"},{t:"Eau salée (1 verre + 2 c. à soupe de sel)"},{t:"Pile de 9 volts (pile carrée)"},{t:"2 fils électriques avec pinces crocodiles"},{t:"Verre transparent"}],
+steps:["Remplis le verre d'eau très salée.","Taille les deux bouts de chaque crayon — la mine doit dépasser.","Enfonce les deux crayons à 2 cm l'un de l'autre.","Connecte un fil de la pile à chaque crayon.","Des bulles apparaissent immédiatement sur les deux mines !"],
+savoir:"C'est l'électrolyse de l'eau ! Le courant décompose H₂O en hydrogène (H₂) à la cathode et oxygène (O₂) à l'anode. Le sel améliore la conduction.",tip:"Danger 2 : pile 9V. Sécurisé avec fils et pinces crocodiles. Plus d'eau salée = plus de bulles."},
+
+{nom:"Le Miroir d'Argent Vivant",emoji:"🪞",bg:"rgba(180,180,220,.15)",desc:"Fais apparaître un miroir argenté parfait à l'intérieur d'un flacon en moins de 5 minutes !",diff:"pro",science:"reaction",danger:2,com:"nocif",isNew:true,
+ingredients:[{t:"Nitrate d'argent en solution 0.1 mol/L (magasin chimie)"},{t:"Solution de glucose + quelques gouttes de vinaigre"},{t:"Ammoniaque diluée 10% — droguerie (adulte uniquement)"},{t:"Flacon propre et dégraissé"},{t:"Eau distillée pour rinçage"}],
+steps:["⚠️ Adulte. Bien ventiler.","Dégraisse l'intérieur du flacon à l'alcool.","Mélange nitrate d'argent + quelques gouttes d'ammoniaque (solution de Tollens).","Ajoute la solution de glucose et verse dans le flacon.","Agite doucement 2–3 min.","Un film argenté parfait se dépose sur la paroi !"],
+savoir:"Le glucose (sucre réducteur) réduit les ions argent Ag⁺ en argent métallique qui se dépose en couche uniforme. C'est exactement comment les vrais miroirs industriels et les boules de Noël sont fabriqués !",tip:"Danger 2 : ammoniaque irritante pour les voies respiratoires — bien ventiler. À 10 ans+ supervisé."},
+
+{nom:"La Potion Indestructible ★",emoji:"🛡️",bg:"rgba(80,160,80,.15)",desc:"Un liquide qui forme une peau solide en 3 secondes — étirable, percée, indéchirable !",diff:"moyen",science:"alginate",danger:1,com:"inoffensif",isNew:true,star:true,
+ingredients:[{t:"Alginate de sodium très concentré (1 c. à soupe dans 100 ml)",k:1},{t:"Chlorure de calcium (solution concentrée)",k:1},{t:"Colorant vert ou jaune",k:1},{t:"Grande bassine"}],
+steps:["Prépare la solution d'alginate TRÈS concentrée.","Ajoute le colorant — la solution doit être opaque et épaisse.","Remplis la bassine de solution de chlorure de calcium.","Plonge ta main dans l'alginate, puis immédiatement dans le bain de calcium.","Une peau verte se forme en 3 secondes — retire ta main comme un gant vivant !"],
+savoir:"Avec une concentration élevée d'alginate, la membrane est épaisse et résistante. Version simplifiée du moulage utilisé en médecine pour les prothèses et en cuisine moléculaire pour les 'peaux' comestibles.",tip:"La 'peau verte' est totalement inoffensive — on peut même la manger. Essaie de souffler dans l'alginate à la paille pour créer des sacs !"},
+
+{nom:"Le Volcan Sous-Marin",emoji:"🌊",bg:"rgba(0,100,180,.15)",desc:"Un volcan qui éclate SOUS l'eau — de la lave colorée qui monte en panaches !",diff:"moyen",science:"densite",danger:1,com:"inoffensif",isNew:true,
+ingredients:[{t:"Grand bac transparent rempli d'eau froide salée"},{t:"Petit flacon ou tube à essai"},{t:"Huile végétale tiède (remplir le flacon)"},{t:"Colorant rouge ou orange très concentré",k:1}],
+steps:["Remplis le grand bac d'eau froide salée.","Remplis le petit flacon d'huile tiède + colorant concentré.","Bouche le flacon avec le doigt et plonge-le au fond du bac verticalement.","Retire ton doigt — l'huile colorée chaude jaillit vers le haut en panaches !","Les panaches s'élèvent, refroidissent, et redescendent lentement."],
+savoir:"L'huile chaude est moins dense que l'eau froide salée. Elle monte en panaches comme la lave d'une dorsale océanique. En refroidissant, sa densité augmente et elle redescend — une mini-convection thermique !",tip:"Plus la différence de température est grande, plus l'effet est spectaculaire. Ajoute des paillettes pour un effet lave en fusion."},
+
+{nom:"La Potion de Disparition",emoji:"🫥",bg:"rgba(150,150,200,.15)",desc:"Un objet plongé dans ce liquide devient totalement invisible — comme s'il avait disparu !",diff:"moyen",science:"densite",danger:1,com:"deconseille",isNew:true,
+ingredients:[{t:"Huile végétale (300 ml)"},{t:"Grand récipient transparent"},{t:"Verre ordinaire transparent (pas de couleur)"},{t:"Objet en verre ou bille en verre"}],
+steps:["Remplis le grand récipient d'huile végétale.","Plonge lentement le verre dans l'huile.","Le verre disparaît progressivement !","À moitié immergé, il semble coupé en deux.","Totalement immergé : invisible ! Sors-le — il réapparaît."],
+savoir:"Le verre ordinaire et l'huile végétale ont presque le même indice de réfraction. Quand un objet a le même indice que le liquide qui l'entoure, la lumière passe sans dévier — l'objet devient invisible !",tip:"Fonctionne mieux avec huile de tournesol. Un crayon en plastique transparent disparaît aussi !"},
+
+{nom:"Le Champignon Atomique Comestible",emoji:"☁️",bg:"rgba(200,100,50,.15)",desc:"Un nuage en forme de champignon atomique surgit de ton flacon… et tu peux le boire après !",diff:"facile",science:"reaction",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Cacao en poudre (2 c. à soupe)"},{t:"Bicarbonate de sodium (1 c. à café)",k:1},{t:"Acide citrique (1 c. à café)",k:1},{t:"Sucre glace (1 c. à soupe)"},{t:"Lait chaud (80 ml)"},{t:"Tube à essai ou flacon haut et étroit"}],
+steps:["Mélange à sec dans le flacon : cacao + bicarbonate + acide citrique + sucre glace.","Prépare le lait chaud dans un verre séparé.","DEVANT ton audience : verse le lait chaud d'un coup dans le flacon.","Une mousse brune monte et forme un champignon !","Il s'étale en nuage… et tu peux le boire !"],
+savoir:"La chaleur du lait active instantanément la réaction bicarbonate-acide citrique. Le cacao contient des protéines qui créent une mousse stable — comme le café crème. Résultat : un nuage comestible et délicieux !",tip:"Utilise du lait très chaud (pas bouillant). Ajoute une pincée de sel pour une mousse encore plus dense."},
+
+{nom:"L'Œuf Fantôme Flottant",emoji:"👻",bg:"rgba(200,200,210,.15)",desc:"Un œuf sans coquille qui flotte en suspension parfaite entre deux eaux — ni au fond, ni en surface !",diff:"pro",science:"osmose",danger:0,com:"deconseille",isNew:true,
+ingredients:[{t:"1 œuf caoutchouteux (48h dans le vinaigre — voir recette)"},{t:"Sel (beaucoup !)"},{t:"Eau (500 ml)"},{t:"Grand bocal transparent"},{t:"Colorant (optionnel)",k:1}],
+steps:["Prépare l'œuf caoutchouteux (48h dans le vinaigre).","Verse 200 ml d'eau très très salée colorée au fond du bocal.","Très doucement, verse 200 ml d'eau pure par-dessus sans mélanger.","Plonge délicatement l'œuf caoutchouteux.","Ajuste la salinité jusqu'à ce que l'œuf se stabilise en suspension parfaite !"],
+savoir:"L'œuf sans coquille a une densité d'environ 1.03 g/mL. L'eau pure (1.00) flotte au-dessus, l'eau salée (1.10+) est en dessous. L'œuf se stabilise exactement à l'interface — en lévitation ! Comme la mer Morte.",tip:"Ajoute du sel petit à petit jusqu'à ce que l'œuf monte légèrement puis arrête. Dure plusieurs heures sans secouer !"},
+
+/* ═══ SÉRIE 5 — Potions comestibles ═══ */
+{nom:"La Gelée Qui Tremble Toute Seule",emoji:"🟡",bg:"rgba(255,200,0,.15)",desc:"Une gelée qui tremble et rebondit comme une créature vivante — entièrement comestible !",diff:"facile",science:"culinaire",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Gélatine alimentaire (2 feuilles ou 6g en poudre)"},{t:"Jus de fruit coloré (200 ml — framboise, mangue…)"},{t:"Sucre (1 c. à soupe)"},{t:"Moule en forme d'animal ou de cerveau"}],
+steps:["Fais ramollir la gélatine dans l'eau froide 5 min.","Chauffe le jus de fruit + sucre doucement sans bouillir.","Essore la gélatine et dissous-la dans le jus chaud.","Verse dans le moule et mets au frigo 3 heures.","Démoule et observe ta créature trembler !","Mange-la avant qu'elle s'échappe !"],
+savoir:"La gélatine est un polymère protéique extrait d'os d'animaux (agar-agar pour la version végétale). En refroidissant, les chaînes protéiques s'entrelacent et piègent l'eau en un réseau semi-solide élastique — c'est un gel !",tip:"Utilise de l'agar-agar pour la version végane. Ajoute des gommettes comestibles dans le gel avant refroidissement pour des surprises cachées !"},
+
+{nom:"Les Perles de Bubble Tea Magiques",emoji:"🧋",bg:"rgba(180,100,50,.15)",desc:"Fabrique de vraies perles de tapioca colorées et aromatisées comme au bubble tea !",diff:"moyen",science:"culinaire",danger:0,com:"comestible",isNew:true,star:true,
+ingredients:[{t:"Alginate de sodium (½ c. dans 200 ml eau)",k:1},{t:"Chlorure de calcium (1 c. dans 200 ml eau)",k:1},{t:"Sirop de fruit coloré (fraise, myrtille…)"},{t:"Sucre (1 c.)"},{t:"Seringue ou cuillère à soupe"}],
+steps:["Mélange l'alginate dans l'eau + sirop de fruit + sucre. Laisse reposer 15 min.","Prépare le bain de chlorure de calcium.","Laisse tomber des gouttes dans le bain de calcium.","Attends 2 min — récupère les perles et rince à l'eau.","Elles sont prêtes à être mises dans ta boisson !","Consomme dans les 30 min (sinon elles durcissent)."],
+savoir:"C'est la sphérification de la cuisine moléculaire — les mêmes perles que dans les vrais bubble teas du commerce ! L'alginate (extrait d'algues, certifié alimentaire) forme une membrane gélatineuse comestible autour d'un cœur liquide fruité.",tip:"Utilise de l'alginate alimentaire certifié. Les perles sont encore meilleures avec du lait de coco ou du jus de mangue. Consomme dans les 30 min."},
+
+{nom:"La Mousse Magique aux Fruits",emoji:"🍓",bg:"rgba(220,50,100,.15)",desc:"Une mousse aérienne et légère qui se forme en 30 secondes avec du jus de fruit et un peu de magie !",diff:"facile",science:"culinaire",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Jus de fruit naturel (150 ml — fraise, framboise, citron)"},{t:"Blanc d'œuf (1 blanc)"},{t:"Sucre glace (2 c. à soupe)"},{t:"Acide citrique (½ c. à café — pour stabiliser)",k:1},{t:"Batteur électrique ou fouet"}],
+steps:["Verse le jus de fruit dans un grand bol.","Ajoute le blanc d'œuf et l'acide citrique.","Bats au fouet électrique à vitesse maximale pendant 2–3 min.","Ajoute le sucre glace et bats encore 1 min.","La mousse triple de volume et devient ferme et brillante !","Sers immédiatement dans des verrines."],
+savoir:"Le blanc d'œuf contient des protéines qui s'étirent et emprisonnent l'air sous l'action mécanique du fouet. L'acide citrique dénature légèrement les protéines et stabilise la mousse. C'est la chimie derrière les meringues et les mousses de cuisine !",tip:"Ajoute de l'agar-agar pour une version qui tient plusieurs heures. Décore avec des colorants alimentaires pour une mousse arc-en-ciel !"},
+
+{nom:"Le Sirop qui Change de Couleur",emoji:"🌈",bg:"rgba(100,180,100,.15)",desc:"Un sirop naturellement rose qui devient vert quand on y ajoute du citron — et retourne au rose avec du bicarbonate !",diff:"moyen",science:"culinaire",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Fleurs de violette ou sirop de violette (ou hibiscus)"},{t:"Eau chaude (200 ml)"},{t:"Sucre (3 c. à soupe)"},{t:"Jus de citron (test acide)"},{t:"Eau bicarbonatée (test base)",k:1}],
+steps:["Infuse les fleurs dans l'eau chaude 10 min — obtiens un liquide violet.","Filtre et ajoute le sucre pour créer le sirop magique.","Verse dans 2 verres d'eau.","Dans le 1er verre : ajoute du jus de citron — devient rose vif !","Dans le 2ème verre : ajoute un peu de bicarbonate — devient vert-bleu !","Bois et explique la magie à tes amis."],
+savoir:"Comme le chou rouge, les fleurs de violette et d'hibiscus contiennent des anthocyanes sensibles au pH. En milieu acide (citron) elles deviennent roses, en milieu basique (bicarbonate) elles virent au vert-bleu. Une démonstration de chimie entièrement buvable !",tip:"Le sirop de violette du commerce fonctionne très bien. Idéal pour un goûter d'anniversaire scientifique — chaque enfant personnalise sa couleur !"},
+
+{nom:"Les Bonbons Effervescents Maison",emoji:"🍭",bg:"rgba(255,100,150,.15)",desc:"Fabrique de vrais bonbons qui pétillent sur la langue — exactement comme les vrais Pétillants !",diff:"moyen",science:"culinaire",danger:0,com:"comestible",isNew:true,
+ingredients:[{t:"Sucre glace (4 c. à soupe)"},{t:"Acide citrique (1 c. à café)",k:1},{t:"Bicarbonate de sodium (½ c. à café)",k:1},{t:"Colorant alimentaire",k:1},{t:"Arôme alimentaire (fraise, framboise, citron)"},{t:"Sirop de glucose ou miel (1 c. — pour agglomérer)"}],
+steps:["Mélange à sec : sucre glace + acide citrique + bicarbonate + colorant.","Ajoute 1–2 gouttes d'arôme alimentaire.","Ajoute le sirop de glucose goutte par goutte en mélangeant jusqu'à une pâte qui s'agglomère.","Forme de petites billes ou aplatit en tablette.","Laisse sécher 2 heures à l'air libre.","Goûte et ressens le pétillement sur la langue !"],
+savoir:"Quand les bonbons touchent la salive (eau + légère acidité), l'acide citrique et le bicarbonate réagissent et libèrent du CO₂ directement sur ta langue — c'est ce qui crée la sensation de pétillement. Les vrais Pétillants du commerce utilisent exactement ce principe !",tip:"L'acide citrique doit rester parfaitement sec jusqu'à la bouche — c'est pourquoi on utilise du sirop de glucose (anhydre) plutôt que de l'eau pour agglomérer. Conserve dans un bocal hermétique."}
+];
+
+/* ===== RENDER ENGINE ===== */
+function makePips(level){
+  let h='';
+  for(let i=0;i<5;i++) h+=`<div class="danger-pip-item" style="background:${i<=level?DANGER_COLORS[level]:'#d0c4a8'}"></div>`;
+  return h;
+}
+
+function buildCard(p,idx){
+  const card=document.createElement('div');
+  card.className='recipe-card';
+  card.dataset.science=p.science;
+  card.dataset.diff=p.diff;
+  card.dataset.danger=p.danger;
+  card.dataset.com=p.com;
+  card.dataset.isNew=p.isNew?'1':'0';
+  card.style.animationDelay=(idx*0.035)+'s';
+
+  const ci=COM_INFO[p.com]||COM_INFO['inoffensif'];
+  const starBadge=p.star?'<span class="badge bd-star">★ Star</span>':'';
+  const newBadge=p.isNew?'<span class="badge bd-new">✦ Nouveau</span>':'';
+  const eatBadge=p.com==='comestible'?'<span class="badge bd-eat">🍬 Comestible</span>':'';
+  const ingH=p.ingredients.map(i=>`<li class="${i.k?'kit-item':''}">${i.t}${i.k?' <span style="font-size:.68rem;color:var(--teal-dark)">(kit)</span>':''}</li>`).join('');
+  const stH=p.steps.map(s=>`<li>${s}</li>`).join('');
+  const tipH=p.tip?`<div class="tip-scroll"><p><strong>Astuce :</strong> ${p.tip}</p></div>`:'';
+
+  card.innerHTML=`
+    <div class="card-header">
+      <div class="card-top-row">
+        <div class="potion-glyph" style="background:${p.bg}">${p.emoji}</div>
+        <div class="card-title-area">
+          <div class="card-name">${p.nom}</div>
+          <div class="card-desc">${p.desc}</div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge bs-${p.science}">${SCI_LABELS[p.science]||p.science}</span>
+        <span class="badge bd-${p.diff}">${DIFF_LABELS[p.diff]}</span>
+        <span class="danger-badge db-${p.danger}"><div class="dpip" style="background:${DANGER_COLORS[p.danger]}"></div>Danger ${p.danger} — ${DANGER_LABELS[p.danger]}</span>
+        <span class="com-badge ${ci.cls}">${ci.icon} ${ci.label}</span>
+        ${starBadge}${newBadge}${eatBadge}
+      </div>
+    </div>
+    <button class="toggle-btn" aria-expanded="false">
+      <span>Voir la recette complète</span>
+      <div class="toggle-arrow"></div>
+    </button>
+    <div class="recipe-details">
+      <div class="details-inner">
+        <div class="section-head">Ingrédients</div>
+        <ul class="ingredient-list">${ingH}</ul>
+        <div class="section-head">Étapes</div>
+        <ol class="step-list">${stH}</ol>
+        <div class="science-scroll"><p><strong>La science derrière ✨</strong> ${p.savoir}</p></div>
+        ${tipH}
+        <div class="info-bars">
+          <div class="info-bar">
+            <span class="bar-label">Dangerosité</span>
+            <div class="danger-pips">${makePips(p.danger)}</div>
+            <span class="bar-text">${DANGER_SUPER[p.danger]}</span>
+          </div>
+          <div class="info-bar">
+            <span class="bar-label">Alimentaire</span>
+            <div class="com-strip">
+              <span class="com-strip-icon">${ci.icon}</span>
+              <span class="com-strip-text"><strong>${ci.label}</strong> — ${ci.desc}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  card.querySelector('.toggle-btn').addEventListener('click',()=>{
+    const open=card.classList.toggle('open');
+    card.querySelector('.toggle-btn').setAttribute('aria-expanded',open);
+  });
+  return card;
+}
+
+/* ── Active filters state ── */
+let activeFilters={science:'all',danger:'all',com:'all',diff:'all'};
+let searchVal='';
+
+function renderGrid(){
+  const grid=document.getElementById('grid');
+  const q=searchVal.toLowerCase().trim();
+  const filtered=POTIONS.filter(p=>{
+    const fs=activeFilters.science;
+    const fd=activeFilters.danger;
+    const fc=activeFilters.com;
+    const fdf=activeFilters.diff;
+    const ms=fs==='all'||p.science===fs;
+    const md=fd==='all'||(fd.startsWith('d')&&p.danger===parseInt(fd[1]));
+    const mc=fc==='all'||p.com===fc||(fc==='nocif'&&(p.com==='nocif'||p.com==='toxique-inhalation'));
+    const mdf=fdf==='all'||p.diff===fdf||(fdf==='new'&&p.isNew);
+    const mq=!q||p.nom.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||(SCI_LABELS[p.science]||'').toLowerCase().includes(q)||p.ingredients.some(i=>i.t.toLowerCase().includes(q))||p.steps.some(s=>s.toLowerCase().includes(q));
+    return ms&&md&&mc&&mdf&&mq;
+  });
+  document.getElementById('stat-total').textContent=filtered.length;
+  grid.innerHTML='';
+  if(!filtered.length){grid.innerHTML='<div class="no-results">Aucune potion ne correspond à cette recherche…</div>';return;}
+  filtered.forEach((p,i)=>grid.appendChild(buildCard(p,i)));
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const group=btn.dataset.group;
+    const filter=btn.dataset.filter;
+    document.querySelectorAll(`.filter-btn[data-group="${group}"]`).forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilters[group]=filter;
+    renderGrid();
+  });
+});
+
+document.getElementById('search').addEventListener('input',e=>{
+  searchVal=e.target.value;
+  renderGrid();
+});
+
+/* Stars */
+const starsEl=document.getElementById('stars');
+for(let i=0;i<90;i++){
+  const s=document.createElement('div');
+  s.className='star-dot';
+  const sz=Math.random()*2.2+0.5;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--o:${(Math.random()*.5+.1).toFixed(2)};--d:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s`;
+  starsEl.appendChild(s);
+}
+
+renderGrid();
+</script>
+</body>
+</html>
